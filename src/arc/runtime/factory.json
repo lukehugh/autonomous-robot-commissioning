@@ -1,0 +1,25 @@
+{
+  "revision": "playground-2",
+  "currency": "USD",
+  "rates_per_unit": {
+    "tech_min": 0.225,
+    "eng_min": 0.45,
+    "machine_min": 0.15,
+    "buy_usd": 1.0,
+    "down_min": 0.30
+  },
+  "multipliers": {
+    "anchor": [0.9, 1.15],
+    "analogy": [0.7, 1.5],
+    "rough": [0.5, 2.0]
+  },
+  "context": "Fictional small factory. These are modelling assumptions, not vendor quotes. Machine time excludes labour. Purchases include stock and outside services. Lead time can include waiting and parallel work. Charge downtime only for expected real installation outages before production.",
+  "anchors": [
+    "A technician retrieves an existing drawing in 3 minutes or takes and records one accessible dimension in 5 minutes.",
+    "A drawing review of one existing part took an engineer 10 minutes. A new small part with a dimensioned drawing took 35 engineer minutes before fabrication.",
+    "A similar short control routine took 45 engineer minutes to implement and 20 to check. A complete subsystem can require multiple hours.",
+    "A stocked metal offcut costs USD 3.75, a set of four standard fasteners USD 0.60. A simple one-off machining setup took 15 technician and 12 machine minutes before cutting.",
+    "A simple bolt-on installation with access, checks and restoration took 20 technician minutes with the line unavailable. Rework and measurements are additional.",
+    "A stocked digital sensing channel with lead and mount costs USD 54. Unstocked hardware has a procurement lead time. Outside quotes are permitted."
+  ]
+}

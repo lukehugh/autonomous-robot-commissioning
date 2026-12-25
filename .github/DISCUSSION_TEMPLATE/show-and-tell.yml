@@ -1,0 +1,30 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Agent Showcase** welcomes both successful deliveries and useful failures.
+        Replays include the full recorded conversation by default. [Review the sharing options](https://github.com/lukehugh/autonomous-robot-commissioning/blob/main/docs/running.md#private-recordings) before posting.
+  - type: textarea
+    id: order
+    attributes:
+      label: What did you ask the agent to do?
+      description: Name the task, agent and model if applicable. Mention any scripting or human involvement.
+    validations:
+      required: true
+  - type: textarea
+    id: delivery
+    attributes:
+      label: What did the agent leave behind?
+      description: Describe the program, changes to the station or the point where the attempt stopped.
+    validations:
+      required: true
+  - type: textarea
+    id: jobs
+    attributes:
+      label: What happened on fresh jobs?
+      description: Include the number of deliveries and jobs per delivery, any failures and what surprised you.
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How could someone try it?
+      description: Share a command, ARC version, seeds, budget or a link to a reviewed replay.

@@ -1,0 +1,283 @@
+/* Floating instruments on the same canvas as the workstation. */
+.window {
+  position: absolute;
+  top: var(--gap);
+  bottom: var(--gap);
+  z-index: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  border: 1px solid #202c3b12;
+  box-shadow:
+    0 10px 30px #10233c0e,
+    0 2px 4px #0d131c09;
+  border-radius: 17px;
+}
+#inspector {
+  width: min(var(--inspector-width), 32vw);
+  right: var(--gap);
+}
+#agent {
+  width: min(var(--agent-width), 38vw);
+  left: var(--gap);
+}
+#stage:has(#agent:not([hidden], .floating, .folded)) #safe {
+  left: calc(var(--gap) + min(var(--agent-width), 38vw));
+}
+#stage:has(#inspector:not(.floating, .folded)) #safe {
+  right: calc(var(--gap) + min(var(--inspector-width), 32vw));
+}
+.window.floating {
+  inset: var(--y) auto auto var(--x) !important;
+  height: min(79%, 720px);
+  z-index: 2;
+  box-shadow:
+    0 14px 48px #14213229,
+    0 2px 10px #14213210;
+}
+.window.front {
+  z-index: 3;
+}
+.handle,
+.window-title,
+.handle [data-icon] {
+  display: flex;
+  align-items: center;
+}
+.handle {
+  flex: none;
+  height: 54px;
+  gap: 5px;
+  padding: 0 11px 0 var(--pad);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.handle:active {
+  cursor: grabbing;
+}
+.window-title {
+  font-size: 15px;
+  letter-spacing: -0.3px;
+  gap: 8px;
+  font-weight: 770;
+}
+.window-title .icon {
+  color: var(--accent);
+}
+.handle button:not(#order),
+#agent-head button {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  color: var(--muted);
+  flex: none;
+}
+.handle button:not(#order):hover {
+  background: #eef0f2;
+  color: var(--ink);
+}
+.handle button .icon,
+#agent-head button .icon {
+  height: 16px;
+  width: 16px;
+}
+.handle .dock,
+#inspector .window-title {
+  display: none;
+}
+.window:is(.custom, .floating) .dock {
+  display: inline-flex;
+}
+#mode,
+.window-title {
+  margin-right: auto;
+}
+#mode {
+  font-size: 10px;
+  letter-spacing: 0.9px;
+  gap: 7px;
+}
+#order {
+  font-size: 11px;
+  padding: 4px 7px;
+  gap: 5px;
+}
+#mission {
+  font-size: 13px;
+  line-height: 1.55;
+}
+.with-agent #facts {
+  display: none;
+}
+#tabs button {
+  height: 40px;
+  font-size: 12px;
+}
+#activity {
+  padding-top: 7px;
+}
+#actions .in-call:not(.selected) .symbol {
+  color: var(--accent);
+  background: #fff1eb;
+}
+#actions .in-call:after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: #ffb7a1;
+}
+#actions .in-call.selected:after {
+  background: var(--accent);
+}
+.event.selected .symbol {
+  animation: mark 0.4s ease-out;
+}
+@keyframes mark {
+  from {
+    box-shadow: 0 0 0 1px #ff562b55;
+  }
+  to {
+    box-shadow: 0 0 0 7px #ff562b00;
+  }
+}
+.window .resize {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 9px;
+  cursor: ew-resize;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+#agent .resize {
+  right: 0;
+}
+#inspector .resize {
+  left: 0;
+}
+.resize:after {
+  content: '';
+  width: 3px;
+  height: 36px;
+  background: var(--muted);
+  opacity: 0.16;
+  border-radius: 10px;
+}
+.resize:hover:after,
+.resize:active:after,
+.resize:focus-visible:after {
+  background: var(--accent);
+  opacity: 1;
+}
+.window.folded {
+  inset: var(--gap) auto auto var(--gap) !important;
+  width: auto !important;
+  height: 44px;
+  border-radius: 12px;
+}
+#inspector.folded {
+  right: var(--gap) !important;
+  left: auto !important;
+}
+.folded > :not(.handle),
+.folded .handle > :not(.window-title, .fold) {
+  display: none !important;
+}
+.folded .handle {
+  height: 100%;
+  padding: 0 7px 0 12px;
+  cursor: default;
+}
+#inspector.folded .window-title {
+  display: flex;
+}
+.folded .window-title {
+  font-size: 13px;
+}
+#stage:has(#agent.folded:not([hidden])) .toolbar {
+  left: calc(var(--gap) + 120px);
+}
+#stage:has(#inspector.folded) .toolbar {
+  right: calc(var(--gap) + 125px);
+}
+
+/* Entering the first real production stage. The simulation never pauses. */
+#handoff {
+  position: absolute;
+  left: var(--gap);
+  bottom: var(--gap);
+  z-index: 4;
+  background: #161e25f5;
+  color: white;
+  display: flex;
+  align-items: center;
+  padding: 17px 24px;
+  box-shadow: 0 16px 48px #11213326;
+  border: 1px solid #ffffff1a;
+  border-radius: 16px;
+  gap: 14px;
+  pointer-events: none;
+  width: max-content;
+  max-width: 94%;
+  animation: handoff 2.7s both;
+}
+.handing-off #axes,
+.handing-off #hint {
+  display: none;
+}
+#agent[hidden] {
+  pointer-events: none;
+}
+#handoff > span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  color: #6fe8bb;
+  background: #63e0b61c;
+  flex: none;
+}
+#handoff strong {
+  font-size: 16px;
+  letter-spacing: -0.25px;
+}
+#handoff p {
+  color: #d8dee3;
+  font-size: 12px;
+  margin-top: 3px;
+}
+@keyframes handoff {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  12%,
+  85% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (min-width: 961px) and (orientation: landscape) and (prefers-reduced-motion: no-preference) {
+  .handing-off #safe {
+    transition:
+      left 0.5s ease-out,
+      right 0.5s ease-out;
+  }
+  .handing-off #agent {
+    transition:
+      opacity 0.25s,
+      transform 0.25s,
+      display 0.25s allow-discrete;
+  }
+  .handing-off #agent[hidden] {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+}

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["uv_build>=0.9,<0.13"]
+build-backend = "uv_build"
+
+[project]
+name = "arc-robot-sdk"
+version = "0.1.0"
+description = "Python client for Autonomous Robot Commissioning workstations"
+readme = "README.md"
+authors = [{name = "Yu He"}]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.14"
+dependencies = ["msgpack>=1.1,<2", "pyzmq>=26,<28", "numpy>=2,<3"]
+
+[project.urls]
+Repository = "https://github.com/lukehugh/autonomous-robot-commissioning"
+Documentation = "https://github.com/lukehugh/autonomous-robot-commissioning/tree/main/packages/arc-robot-sdk"
+
+[dependency-groups]
+runtime = ["Pillow>=11,<13", "scipy>=1.14,<2"]

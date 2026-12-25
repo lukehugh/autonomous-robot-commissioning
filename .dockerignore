@@ -1,0 +1,16 @@
+**
+!containers/Dockerfile
+!containers/cache/*.txt
+!containers/pi/package.json
+!containers/pi/package-lock.json
+!containers/client/*.py
+!packages/arc-robot-sdk/src/arc_robot_sdk/*.py
+!packages/arc-robot-sdk/src/arc_robot_sdk/py.typed
+!src/arc/__init__.py
+!src/arc/benchmark/*.py
+!src/arc/sim/*.py
+!src/arc/playground/**
+!src/arc/runtime/__init__.py
+!src/arc/runtime/station.py
+**/__pycache__/
+**/*.pyc

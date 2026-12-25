@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If ARC helps your work, please cite this software."
+type: software
+title: "ARC: Autonomous Robot Commissioning"
+authors:
+  - family-names: He
+    given-names: Yu
+version: 0.1.0
+repository-code: "https://github.com/lukehugh/autonomous-robot-commissioning"
+license: MIT
+keywords:
+  - robotics
+  - autonomous agents
+  - commissioning
+  - embodied intelligence
+  - benchmarks

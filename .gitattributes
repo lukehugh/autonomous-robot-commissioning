@@ -1,0 +1,13 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.stl binary
+*.gz binary
+*.gif binary
+*.mp4 binary
+*.png binary
+docs/*.html binary linguist-generated=true
+examples/spell-it/delivery/main.py linguist-generated=true
+viewer/package-lock.json linguist-generated=true
+containers/pi/package-lock.json linguist-generated=true
+uv.lock linguist-generated=true

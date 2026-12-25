@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest an improvement to ARC or its tools.
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What are you trying to do?
+      description: Tell us about the experiment or workflow and where you get stuck.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What would help?
+      description: A small example of the behaviour you want is enough.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What have you tried?

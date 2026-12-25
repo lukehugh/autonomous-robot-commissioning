@@ -1,0 +1,22 @@
+name: Task proposal
+description: Propose a new commissioning challenge.
+body:
+  - type: textarea
+    id: order
+    attributes:
+      label: What is the production order?
+      description: Describe the starting workstation, the job and what varies between trials.
+    validations:
+      required: true
+  - type: textarea
+    id: inspection
+    attributes:
+      label: How could an inspector decide if the job passed?
+      description: Describe an observable success condition and one near miss that should fail.
+    validations:
+      required: true
+  - type: textarea
+    id: decisions
+    attributes:
+      label: What makes this interesting to commission?
+      description: Where might two engineers take different approaches?

@@ -1,0 +1,26 @@
+.venv/
+.uv-cache/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.whl
+node_modules/
+.cache/
+.env
+.env.*
+/.local/
+/runs/
+# Personal replays and camera exports. Publication copies live under docs/.
+/*.html
+/exposure/
+/logs/
+/secrets/
+/dist/
+/build/
+/containers/cache/
+api_keys/
+*.key
+*.pem
+.DS_Store

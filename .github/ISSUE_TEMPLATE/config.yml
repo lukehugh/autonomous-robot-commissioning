@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Agent Showcase
+    url: https://github.com/lukehugh/autonomous-robot-commissioning/discussions/new?category=show-and-tell
+    about: Share a delivery, redesign or useful failure in Show and tell.
+  - name: Ask a question
+    url: https://github.com/lukehugh/autonomous-robot-commissioning/discussions/categories/q-a
+    about: Get help with installation, experiments and the SDK.

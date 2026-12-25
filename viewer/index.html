@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src __ARC_CONNECT__; font-src data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>ARC Playground</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23ff542b'/%3E%3Cpath d='M8 29L20 9l12 20M15 29l5-8 5 8' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E"
+    />
+    <style>
+      /* STYLE */
+    </style>
+  </head>
+  <body>
+    <header>
+      <div id="brand">
+        <svg viewBox="0 0 42 36" width="37" height="32" fill="currentColor" aria-hidden="true">
+          <path d="M1 33 18 3h6l17 30H30L21 16 12 33Z" />
+          <circle fill="#ff572b" cx="21" cy="29" r="4.5" />
+        </svg>
+        <b>ARC</b><span>Playground</span>
+      </div>
+      <nav id="tasks" aria-label="Recorded orders"></nav>
+      <span id="scene-title"></span>
+      <div class="extra">
+        <select id="clips" hidden aria-label="Engineering session or production trial"></select>
+        <button
+          id="fullscreen"
+          class="round"
+          data-icon="expand"
+          title="Enter fullscreen"
+          aria-label="Enter fullscreen"
+        ></button>
+        <button
+          id="present"
+          data-icon="present"
+          title="Presentation mode (V)"
+          aria-label="Presentation mode"
+          aria-pressed="false"
+        >
+          <span>Present</span>
+        </button>
+        <button
+          id="about"
+          class="round"
+          data-icon="help"
+          aria-label="About ARC and keyboard shortcuts"
+          title="About ARC and shortcuts"
+        ></button>
+        <a
+          class="round"
+          data-icon="github"
+          aria-label="GitHub repository"
+          href="https://github.com/lukehugh/autonomous-robot-commissioning"
+          target="_blank"
+          rel="noreferrer"
+          title="GitHub repository"
+        ></a>
+      </div>
+    </header>
+    <main>
+      <section id="stage" aria-label="Workstation">
+        <div id="view">
+          <canvas
+            id="canvas"
+            aria-label="3D simulation. Drag to orbit, shift-drag to pan, scroll to zoom."
+          ></canvas>
+          <div id="safe">
+            <div class="toolbar">
+              <div class="bar" id="cameras"></div>
+              <div class="bar">
+                <button
+                  id="trace"
+                  aria-label="Toggle tool path"
+                  title="Tool path (T)"
+                  data-icon="path"
+                ></button>
+                <button
+                  id="reset"
+                  aria-label="Reset camera"
+                  title="Reset view (R)"
+                  data-icon="reset"
+                ></button>
+                <button
+                  id="expand"
+                  aria-label="Toggle focus mode"
+                  title="Focus mode (F)"
+                  data-icon="expand"
+                ></button>
+              </div>
+            </div>
+            <div id="waiting" role="status">Opening workstation…</div>
+            <div id="feedback" role="status" hidden></div>
+            <div id="axes" aria-hidden="true"></div>
+            <div id="hint"><span data-icon="drag"></span>Drag to orbit, scroll to zoom</div>
+            <button id="badge" title="View run details"></button>
+          </div>
+
+          <div id="handoff" role="status" hidden>
+            <span data-icon="hit"></span>
+            <div>
+              <strong>Commissioning complete</strong>
+              <p>Agent disconnected. Production starting.</p>
+            </div>
+          </div>
+        </div>
+
+        <section id="agent" class="window" aria-label="Agent" hidden>
+          <div class="handle">
+            <span class="window-title"><span data-icon="agent"></span>Agent</span>
+            <span id="speaker">Engineer</span>
+            <button
+              id="reasoning"
+              class=""
+              data-icon="eye"
+              title="Hide reasoning previews"
+              aria-label="Hide reasoning previews"
+            ></button>
+            <button
+              id="agent-dock"
+              class="dock"
+              data-icon="dock"
+              title="Restore Agent layout"
+              aria-label="Restore Agent layout"
+            ></button
+            ><button
+              id="agent-fold"
+              class="fold"
+              data-icon="minus"
+              title="Collapse Agent"
+              aria-label="Collapse Agent"
+            ></button>
+          </div>
+          <div id="agent-head">
+            <span id="agent-state"></span>
+            <button
+              id="agent-back"
+              aria-label="Previous agent event"
+              title="Previous agent event (P)"
+              data-icon="next"
+            ></button>
+            <button
+              id="agent-next"
+              aria-label="Next agent event"
+              title="Next agent event (N)"
+              data-icon="next"
+            ></button>
+          </div>
+          <div id="conversation"></div>
+          <button id="agent-follow" hidden data-icon="locate">Follow current</button>
+
+          <div
+            class="resize"
+            role="separator"
+            aria-label="Resize Agent"
+            aria-orientation="vertical"
+            tabindex="0"
+          ></div>
+        </section>
+        <aside id="inspector" class="window" aria-label="Workstation activity and inspection">
+          <div class="handle">
+            <span id="mode"></span>
+            <span class="window-title"><span data-icon="activity"></span>Activity</span>
+            <button id="order" data-icon="doc" title="Read the full order">Order</button>
+            <button
+              id="inspector-dock"
+              class="dock"
+              data-icon="dock"
+              title="Restore Activity layout"
+              aria-label="Restore Activity layout"
+            ></button
+            ><button
+              id="inspector-fold"
+              class="fold"
+              data-icon="minus"
+              title="Collapse Activity"
+              aria-label="Collapse Activity"
+            ></button>
+          </div>
+          <section id="brief">
+            <h1 id="title">Workstation</h1>
+            <p id="mission"></p>
+            <div id="facts"></div>
+          </section>
+          <div id="tabs" role="tablist" aria-label="Inspection">
+            <button data-panel="activity" role="tab" aria-selected="true">Activity</button>
+            <button data-panel="devices" role="tab">Devices</button>
+            <button data-panel="checks" role="tab">Checks<span id="score-dot"></span></button>
+          </div>
+
+          <section id="activity" role="tabpanel">
+            <div id="actions"></div>
+            <button id="follow" hidden data-icon="locate">Follow current</button>
+          </section>
+          <section id="devices" role="tabpanel" hidden></section>
+          <section id="checks" role="tabpanel" hidden></section>
+
+          <div
+            class="resize"
+            role="separator"
+            aria-label="Resize Activity"
+            aria-orientation="vertical"
+            tabindex="0"
+          ></div>
+        </aside>
+      </section>
+      <div id="player">
+        <div class="transport">
+          <button
+            id="restart"
+            data-icon="restart"
+            aria-label="Restart clip"
+            title="Restart (Home)"
+          ></button>
+          <button
+            id="play"
+            aria-label="Play"
+            data-icon="play"
+            title="Play or pause (Space)"
+          ></button>
+          <button
+            id="next"
+            data-icon="next"
+            title="Next event (N)"
+            aria-label="Next event"
+          ></button>
+        </div>
+        <div class="track">
+          <div class="times"><b id="now">00:00.0</b><span id="end">00:00.0</span></div>
+          <div class="scrub">
+            <div id="rail">
+              <div id="progress"></div>
+              <div id="marks"></div>
+            </div>
+            <input
+              id="seek"
+              type="range"
+              min="0"
+              max="1"
+              step="any"
+              value="0"
+              aria-label="Playback position"
+            />
+            <div id="hover" hidden></div>
+          </div>
+        </div>
+        <button id="live" hidden>Go live</button>
+        <button
+          id="moments"
+          data-icon="moments"
+          hidden
+          aria-label="Key moments"
+          aria-haspopup="dialog"
+          title="Key moments (M)"
+        >
+          <span>Key moments</span>
+        </button>
+        <button id="loop" data-icon="loop" aria-label="Toggle repeat" title="Repeat (L)"></button>
+        <label id="speed-label" title="Playback speed"
+          ><select id="speed" aria-label="Playback speed">
+            <option value=".25">¼×</option>
+            <option value=".5">½×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+            <option value="8">8×</option></select
+          ><span data-icon="down"></span
+        ></label>
+      </div>
+    </main>
+    <dialog id="modal">
+      <div class="modal-header">
+        <h2 id="dialog-title"></h2>
+        <button id="close" data-icon="close" aria-label="Close"></button>
+      </div>
+      <div id="dialog-content"></div>
+    </dialog>
+    <noscript>Enable JavaScript to explore the workstation.</noscript>
+    <template id="licenses"><pre>ASSET_NOTICES</pre></template>
+    <script type="application/octet-stream" id="panda">
+      __ARC_PANDA__
+    </script>
+    <script type="application/octet-stream" id="recording">
+      __ARC_REPLAY__
+    </script>
+    <script>
+      /* APPLICATION */
+    </script>
+  </body>
+</html>

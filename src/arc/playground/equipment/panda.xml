@@ -1,0 +1,105 @@
+<!-- Adapted for ARC from MuJoCo Menagerie. Source revision in REVISION.
+     Arm transforms, limits, axes (+Z) and inertias follow the source in SI.
+     Fingers slide outwards on opposed Y axes. Box pads, 80 mm aperture,
+     15 g fingers, hand inertia, drive gains and TCP are simulation assumptions.
+     Joint refs place qpos0 at standby. Link frames include the corresponding
+     rotations and jaw offsets so joint coordinates remain unchanged. -->
+<mujoco model="panda">
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+  <default>
+    <default class="panda">
+      <material specular="0.5" shininess="0.25" />
+      <joint armature="0.1" damping="1" axis="0 0 1" range="-2.8973 2.8973" />
+      <default class="finger">
+        <joint axis="0 1 0" type="slide" range="0 0.04" damping="3" />
+      </default>
+    </default>
+  </default>
+  <asset>
+    <mesh name="link0_c" file="link0.stl" />
+    <mesh name="link1_c" file="link1.stl" />
+    <mesh name="link2_c" file="link2.stl" />
+    <mesh name="link3_c" file="link3.stl" />
+    <mesh name="link4_c" file="link4.stl" />
+    <mesh name="link5_c0" file="link5_collision_0.obj" />
+    <mesh name="link5_c1" file="link5_collision_1.obj" />
+    <mesh name="link5_c2" file="link5_collision_2.obj" />
+    <mesh name="link6_c" file="link6.stl" />
+    <mesh name="link7_c" file="link7.stl" />
+    <mesh name="hand_c" file="hand.stl" />
+  </asset>
+  <worldbody>
+    <body name="link0" childclass="panda">
+      <inertial mass="0.629769" pos="-0.041018 -0.00014 0.049974" fullinertia="0.00315 0.00388 0.004285 8.2904e-7 0.00015 8.2299e-6" />
+      <geom mesh="link0_c" type="mesh" rgba="0.2 0.23 0.28 1" />
+      <body name="link1" pos="0 0 0.333">
+        <inertial mass="4.970684" pos="0.003875 0.002081 -0.04762" fullinertia="0.70337 0.70661 0.0091170 -0.00013900 0.0067720 0.019169" />
+        <joint name="joint1" />
+        <geom mesh="link1_c" type="mesh" rgba="0.91 0.92 0.94 1" />
+        <body name="link2" quat="0.6367122521733551 -0.6367122521733551 -0.30756707875247946 -0.30756707875247946">
+          <inertial mass="0.646926" pos="-0.003141 -0.02872 0.003495" fullinertia="0.0079620 2.8110e-2 2.5995e-2 -3.925e-3 1.0254e-2 7.04e-4" />
+          <joint name="joint2" ref="-0.9" range="-1.7628 1.7628" />
+          <geom mesh="link2_c" type="mesh" rgba="0.91 0.92 0.94 1" />
+          <body name="link3" pos="0 -0.316 0" quat="1 1 0 0">
+            <joint name="joint3" />
+            <inertial mass="3.228604" pos="2.7518e-2 3.9252e-2 -6.6502e-2" fullinertia="3.7242e-2 3.6155e-2 1.083e-2 -4.761e-3 -1.1396e-2 -1.2805e-2" />
+            <geom mesh="link3_c" type="mesh" rgba="0.91 0.92 0.94 1" />
+            <body name="link4" pos="0.0825 0 0" quat="0.23967099634326458 0.23967099634326458 0.6652501886597455 -0.6652501886597455">
+              <inertial mass="3.587895" pos="-5.317e-2 1.04419e-1 2.7454e-2" fullinertia="2.5853e-2 1.9552e-2 2.8323e-2 7.796e-3 -1.332e-3 8.641e-3" />
+              <joint name="joint4" ref="-2.45" range="-3.0718 -0.0698" />
+              <geom mesh="link4_c" type="mesh" rgba="0.91 0.92 0.94 1" />
+              <body name="link5" pos="-0.0825 0.384 0" quat="1 -1 0 0">
+                <inertial mass="1.225946" pos="-1.1953e-2 4.1065e-2 -3.8437e-2" fullinertia="3.5549e-2 2.9474e-2 8.627e-3 -2.117e-3 -4.037e-3 2.29e-4" />
+                <joint name="joint5" />
+                <geom mesh="link5_c0" type="mesh" rgba="0.2 0.23 0.28 1" />
+                <geom mesh="link5_c1" type="mesh" rgba="0.2 0.23 0.28 1" />
+                <geom mesh="link5_c2" type="mesh" rgba="0.2 0.23 0.28 1" />
+                <body name="link6" quat="0.5051719578032545 0.5051719578032545 -0.49477398178282056 0.49477398178282056">
+                  <inertial mass="1.666555" pos="6.0149e-2 -1.4117e-2 -1.0517e-2" fullinertia="1.964e-3 4.354e-3 5.433e-3 1.09e-4 -1.158e-3 3.41e-4" />
+                  <joint name="joint6" ref="1.55" range="-0.0175 3.7525" />
+                  <geom mesh="link6_c" type="mesh" rgba="0.91 0.92 0.94 1" />
+                  <body name="link7" pos="0.088 0 0" quat="0.6532814824381883 0.6532814824381883 -0.2705980500730985 0.2705980500730985">
+                    <inertial mass="7.35522e-01" pos="1.0517e-2 -4.252e-3 6.1597e-2" fullinertia="1.2516e-2 1.0027e-2 4.815e-3 -4.28e-4 -1.196e-3 -7.41e-4" />
+                    <joint name="joint7" ref="0.7853981633974483" />
+                    <geom mesh="link7_c" type="mesh" rgba="0.2 0.23 0.28 1" />
+                    <body name="hand" pos="0 0 0.107" quat="0.9238795 0 0 -0.3826834">
+                      <inertial mass="0.73" pos="-0.01 0 0.03" diaginertia="0.001 0.0025 0.0017" />
+                      <geom mesh="hand_c" type="mesh" rgba="0.2 0.23 0.28 1" />
+                      <body name="left_finger" pos="0 0.04 0.0584">
+                        <inertial mass="0.015" pos="0 0 0" diaginertia="2.375e-6 2.375e-6 7.5e-7" />
+                        <joint name="finger_joint1" class="finger" ref="0.04" />
+                        <geom name="left_finger_back" type="box" size="0.010 0.007 0.017" pos="0 0.009 0.017" rgba="0.18 0.20 0.23 1" />
+                        <geom name="left_finger_pad" type="box" size="0.010 0.005 0.011" pos="0 0.005 0.045" rgba="0.07 0.08 0.09 1" friction="1.6 0.01 0.0005" condim="4" solref="0.005 1" solimp="0.95 0.99 0.001" />
+                      </body>
+                      <body name="right_finger" pos="0 -0.04 0.0584" quat="0 0 0 1">
+                        <inertial mass="0.015" pos="0 0 0" diaginertia="2.375e-6 2.375e-6 7.5e-7" />
+                        <joint name="finger_joint2" class="finger" ref="0.04" />
+                        <geom name="right_finger_back" type="box" size="0.010 0.007 0.017" pos="0 0.009 0.017" rgba="0.18 0.20 0.23 1" />
+                        <geom name="right_finger_pad" type="box" size="0.010 0.005 0.011" pos="0 0.005 0.045" rgba="0.07 0.08 0.09 1" friction="1.6 0.01 0.0005" condim="4" solref="0.005 1" solimp="0.95 0.99 0.001" />
+                      </body>
+                      <site name="tcp" pos="0 0 0.1034" size="0.001" rgba="0 0 0 0" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="link0" body2="link1" />
+  </contact>
+  <actuator>
+    <position name="drive1" joint="joint1" kp="4500" kv="200" inheritrange="1" forcerange="-87 87" />
+    <position name="drive2" joint="joint2" kp="4500" kv="200" inheritrange="1" forcerange="-87 87" />
+    <position name="drive3" joint="joint3" kp="3500" kv="150" inheritrange="1" forcerange="-87 87" />
+    <position name="drive4" joint="joint4" kp="3500" kv="140" inheritrange="1" forcerange="-87 87" />
+    <position name="drive5" joint="joint5" kp="2000" kv="60" inheritrange="1" forcerange="-12 12" />
+    <position name="drive6" joint="joint6" kp="2000" kv="60" inheritrange="1" forcerange="-12 12" />
+    <position name="drive7" joint="joint7" kp="2000" kv="55" inheritrange="1" forcerange="-12 12" />
+    <position name="jaw1" joint="finger_joint1" kp="2200" kv="26" inheritrange="1" forcerange="-25 25" />
+    <position name="jaw2" joint="finger_joint2" kp="2200" kv="26" inheritrange="1" forcerange="-25 25" />
+  </actuator>
+</mujoco>

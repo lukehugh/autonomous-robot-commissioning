@@ -1,0 +1,20 @@
+<!-- Trusted ARC Playground table, SI, radians. Surface z = 0, long axis +x.
+     Dimensions and synthetic lighting are design choices. 2 ms fixed step,
+     elliptic contacts and implicit damping carried over from prototype tests.
+     Order geometry and the installed equipment are composed in tabletop.py. -->
+<mujoco model="ARC Playground">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10" iterations="40"/>
+  <statistic center="0.36 0 0.15" extent="1.5"/>
+  <visual>
+    <global offwidth="640" offheight="480"/>
+    <quality offsamples="0" shadowsize="1024"/>
+    <map znear="0.01" zfar="3"/>
+    <headlight ambient="0.46 0.46 0.46" diffuse="0.32 0.32 0.32" specular="0.06 0.06 0.06"/>
+  </visual>
+  <worldbody>
+    <light pos="0.60 -0.55 1.50" dir="-0.16 0.4 -1" type="directional" diffuse=".44 .44 .44"/>
+    <geom name="bench" type="box" pos="0.32 0 -0.028" size=".48 .4 .028" rgba=".27 .34 .39 1"/>
+    <geom name="floor" type="plane" size="0 0 .1" pos="0 0 -.76" rgba=".13 .16 .18 1"/>
+  </worldbody>
+</mujoco>

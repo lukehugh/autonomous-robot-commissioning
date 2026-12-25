@@ -1,0 +1,52 @@
+[build-system]
+requires = ["uv_build>=0.9,<0.13"]
+build-backend = "uv_build"
+
+[project]
+name = "autonomous-robot-commissioning"
+version = "0.1.0"
+description = "ARC Playground: an open research platform for autonomous robot commissioning"
+authors = [{name = "Yu He"}]
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY.md"]
+dependencies = [
+    "arc-robot-sdk==0.1.0",
+    "httpx>=0.28,<1",
+    "mujoco==3.11.0",
+    "Pillow>=11,<13",
+    "scipy>=1.14,<2",
+]
+
+[project.urls]
+Repository = "https://github.com/lukehugh/autonomous-robot-commissioning"
+
+[project.scripts]
+arc = "arc.cli:main"
+
+[tool.uv.build-backend]
+module-name = "arc"
+
+[tool.uv.workspace]
+members = ["packages/arc-robot-sdk"]
+
+[tool.uv.sources]
+arc-robot-sdk = { workspace = true }
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.11"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["render: needs a working MuJoCo rendering backend", "docker: requires built ARC images"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# Keep the model's submitted program intact apart from the SDK import.
+extend-exclude = ["examples/spell-it/delivery/main.py"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]

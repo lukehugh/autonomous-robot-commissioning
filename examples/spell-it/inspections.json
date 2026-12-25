@@ -1,0 +1,62 @@
+{
+  "task": "spell-it",
+  "word": "ARC",
+  "recorded": {
+    "program_sha256": "7c0a914e83802d797e22dfba91dd1e83920a85c1f4d1437be918beb2667d0044",
+    "trials": [
+      {
+        "seed": 7781602287778163,
+        "elapsed_s": 34.549,
+        "passed": true,
+        "row": "ARC",
+        "offset_mm": 0.82,
+        "angle_deg": 0.0
+      },
+      {
+        "seed": 7781602287778164,
+        "elapsed_s": 32.981,
+        "passed": true,
+        "row": "ARC",
+        "offset_mm": 0.64,
+        "angle_deg": 0.0
+      },
+      {
+        "seed": 7781602287778165,
+        "elapsed_s": 33.882,
+        "passed": true,
+        "row": "ARC",
+        "offset_mm": 0.43,
+        "angle_deg": 0.0
+      }
+    ]
+  },
+  "release": {
+    "program_sha256": "bf57f9fa3bfb24f6643752932c86d582e690a5cd5c1a68b16663460029efbab4",
+    "trials": [
+      {
+        "seed": 7781602287778163,
+        "elapsed_s": 34.505,
+        "passed": true,
+        "row": "ARC",
+        "offset_mm": 0.82,
+        "angle_deg": 0.0
+      },
+      {
+        "seed": 7781602287778164,
+        "elapsed_s": 32.882,
+        "passed": true,
+        "row": "ARC",
+        "offset_mm": 0.64,
+        "angle_deg": 0.0
+      },
+      {
+        "seed": 7781602287778165,
+        "elapsed_s": 33.868,
+        "passed": true,
+        "row": "ARC",
+        "offset_mm": 0.44,
+        "angle_deg": 0.0
+      }
+    ]
+  }
+}

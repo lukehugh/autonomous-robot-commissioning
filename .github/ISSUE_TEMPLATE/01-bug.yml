@@ -1,0 +1,26 @@
+name: Bug report
+description: Describe a problem someone else can reproduce.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove credentials, private paths and conversation data before posting. A replay includes the full recorded conversation by default.
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce this?
+      description: Include the smallest command or sequence of steps, task and seed if known.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened and what did you expect?
+      description: Include the relevant error or failed inspection if you have one.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the ARC version or commit, OS and any relevant browser, graphics driver or Docker version.

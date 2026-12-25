@@ -1,0 +1,58 @@
+name: ARC checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  LP_NUM_THREADS: "2"
+
+jobs:
+  playground:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      EGL_PLATFORM: surfaceless
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.12.9"
+      - name: Prepare software rendering
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libglfw3 libegl-mesa0 libgl1-mesa-dri
+      - run: uv sync --locked
+      - run: uv run --locked ruff check .
+      - run: uv run --locked ruff format --check .
+      - name: Build the viewer and run browser checks
+        run: |
+          npm --prefix viewer ci --ignore-scripts
+          npm --prefix viewer run build
+          npm --prefix viewer test -- ../docs/playground.html ../docs/gantry.html ../docs/spell-it.html
+          uv run --locked npm --prefix viewer run test:live
+      - name: Test SDK, station and all four reference deliveries
+        run: uv run --locked pytest -q --render
+      - run: uv build --all-packages
+
+  commissioning:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.12.9"
+      - run: uv sync --locked
+      - run: containers/build.sh
+      - name: Exercise isolated participants and offline grading without an API
+        run: uv run --locked pytest -q --docker -m docker

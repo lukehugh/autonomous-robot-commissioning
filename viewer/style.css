@@ -1,0 +1,586 @@
+@import './base.css';
+@import './windows.css';
+@import './agent.css';
+
+#present {
+  height: 34px;
+  color: #3d4851;
+  gap: 7px;
+  font-size: 12px;
+  border: 1px solid #dfe3e7;
+  padding: 0 12px;
+  border-radius: 9px;
+}
+#present .icon {
+  width: 16px;
+  height: 16px;
+}
+#present:hover {
+  color: var(--ink);
+  background: #f6f7f9;
+}
+#scene-title {
+  display: none;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 750;
+  letter-spacing: -0.2px;
+}
+#clips {
+  font-weight: 650;
+  padding: 6px 9px;
+  height: 34px;
+  background: white;
+}
+#fullscreen {
+  display: none;
+}
+#tasks:empty {
+  display: none;
+}
+#inspector.custom #order,
+#inspector.floating #order {
+  font-size: 0;
+  gap: 0;
+  padding: 5px;
+}
+@container (max-width:560px) {
+  .bar {
+    padding: 3px;
+  }
+  .bar button {
+    height: 30px;
+    min-width: 29px;
+  }
+  .toolbar {
+    inset: 14px 12px auto;
+  }
+  #cameras button {
+    padding: 0 8px;
+    font-size: 11px;
+  }
+  #cameras button .icon,
+  #hint {
+    display: none;
+  }
+  #axes {
+    left: 8px;
+    bottom: 10px;
+    width: 54px;
+    height: 54px;
+  }
+  #badge {
+    bottom: 15px;
+    right: 14px;
+  }
+}
+@container (max-width:370px) {
+  .toolbar {
+    inset: 12px 8px auto;
+    gap: 4px;
+  }
+  #cameras button {
+    padding: 0 5px;
+  }
+  .bar button {
+    min-width: 25px;
+  }
+}
+@media (min-width: 1600px) {
+  :root {
+    --header: 72px;
+  }
+  #player {
+    min-height: 86px;
+  }
+  .event {
+    height: 65px;
+  }
+  .event strong,
+  #tabs button,
+  .entry-head {
+    font-size: 14px;
+  }
+  .entry-open p,
+  #mission {
+    font-size: 14px;
+  }
+}
+@media (max-width: 1200px) {
+  :root {
+    --pad: 16px;
+    --header: 58px;
+  }
+  header {
+    gap: 15px;
+  }
+  #brand span {
+    padding-left: 9px;
+    margin-left: 9px;
+    font-size: 15px;
+  }
+  #tasks {
+    gap: 15px;
+  }
+  #tasks button {
+    font-size: 12px;
+  }
+  #tasks button .icon {
+    display: none;
+  }
+  #player {
+    gap: 10px;
+    padding: 0 15px;
+  }
+  .extra {
+    gap: 5px;
+  }
+  #present span {
+    display: none;
+  }
+  #present {
+    width: 34px;
+    padding: 0;
+  }
+}
+@media (max-height: 715px) {
+  .handle {
+    height: 43px;
+  }
+  #player {
+    min-height: 62px;
+  }
+  #brief {
+    padding-bottom: 2px;
+  }
+  #facts {
+    margin-top: 7px;
+  }
+  #mission {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .event {
+    height: 50px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+}
+@media (max-height: 580px) {
+  #brief {
+    display: none;
+  }
+  #stage {
+    --gap: 9px;
+  }
+  #player {
+    min-height: 52px;
+  }
+  #hint {
+    display: none;
+  }
+  #handoff {
+    padding: 12px 14px;
+  }
+  #scene-title {
+    display: block;
+    margin-right: auto;
+  }
+  #tasks:not(:empty) + #scene-title {
+    display: none;
+  }
+}
+@media (max-width: 960px) {
+  :root {
+    --header: 55px;
+    --pad: 15px;
+  }
+  header {
+    flex-wrap: wrap;
+    gap: 0;
+    height: auto;
+  }
+  #brand {
+    height: var(--header);
+  }
+  #brand svg {
+    width: 30px;
+    height: 28px;
+  }
+  #brand b {
+    font-size: 22px;
+  }
+  #tasks:not(:empty) {
+    order: 3;
+    justify-content: space-between;
+    width: 100%;
+    height: 38px;
+    gap: 12px;
+  }
+  #player {
+    min-height: 60px;
+  }
+  #play {
+    width: 35px;
+    height: 35px;
+  }
+  .transport {
+    gap: 2px;
+  }
+  #restart,
+  #loop,
+  #next {
+    width: 27px;
+    height: 30px;
+  }
+  #speed {
+    padding: 4px 14px 4px 7px;
+    min-width: 45px;
+    height: 29px;
+  }
+  #speed-label span {
+    right: 4px;
+  }
+  #speed-label .icon {
+    width: 11px;
+  }
+  #stage {
+    --gap: 12px;
+  }
+  #hint {
+    display: none;
+  }
+  .times {
+    font-size: 10px;
+  }
+  .track {
+    margin: 0 4px;
+  }
+}
+@media (max-width: 960px) and (min-height: 501px), (max-width: 759px), (orientation: portrait) {
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1.25fr) auto minmax(0, 1fr);
+  }
+  #stage {
+    display: contents;
+  }
+  #view {
+    grid-row: 1;
+    grid-column: 1/-1;
+  }
+  #safe {
+    inset: 0 !important;
+  }
+  #player {
+    grid-row: 2;
+    grid-column: 1/-1;
+    border-bottom: 1px solid var(--line);
+  }
+  .window,
+  .window.floating,
+  .window.folded,
+  #agent,
+  #inspector {
+    position: relative;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto;
+    border-radius: 0;
+    border: 0;
+    box-shadow: none;
+    grid-row: 3;
+  }
+  #agent {
+    grid-column: 1;
+  }
+  .with-agent main {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  }
+  .with-agent #inspector {
+    grid-column: 2;
+  }
+  .window .resize,
+  .window .fold,
+  .window .dock,
+  .window:is(.custom, .floating) .dock {
+    display: none;
+  }
+  .window .handle {
+    cursor: default;
+    touch-action: auto;
+    height: 42px;
+  }
+  #brief {
+    padding-bottom: 0;
+  }
+  h1 {
+    font-size: 22px;
+    letter-spacing: -0.8px;
+  }
+  #tabs button {
+    height: 36px;
+  }
+  #facts {
+    margin: 0;
+    position: absolute;
+    right: var(--pad);
+    top: 40px;
+  }
+  #mission {
+    font-size: 12px;
+  }
+  #agent-head {
+    padding-block: 2px;
+  }
+  .event {
+    height: 52px;
+  }
+  #tabs {
+    justify-content: flex-start;
+    gap: 25px;
+  }
+  #agent .handle {
+    padding-right: 10px;
+  }
+  #agent .entry-open img {
+    height: 115px;
+  }
+  #clips {
+    height: 30px;
+    font-size: 12px;
+    padding: 3px 7px;
+  }
+  #agent .handle .window-title {
+    margin-right: 5px;
+  }
+  .toolbar {
+    inset: 12px !important;
+    bottom: auto !important;
+  }
+}
+@media (max-width: 620px), (max-width: 960px) and (max-height: 670px) {
+  #brand span,
+  .extra a,
+  .extra #about {
+    display: none;
+  }
+  #scene-title {
+    display: block;
+    font-size: 12px;
+    margin: 0 auto 0 12px;
+    max-width: 28vw;
+  }
+  #tasks:not(:empty) + #scene-title {
+    display: none;
+  }
+  .extra {
+    margin-left: auto;
+  }
+  #present {
+    width: 30px;
+    height: 30px;
+  }
+  #clips {
+    max-width: 107px;
+    font-size: 11px;
+  }
+  #player {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  #facts span:nth-child(2),
+  #next {
+    display: none;
+  }
+  #live {
+    font-size: 10px;
+  }
+  #handoff {
+    padding: 12px 16px;
+  }
+}
+@media (max-width: 620px) {
+  .with-agent #inspector .handle {
+    display: none;
+  }
+  .handing-off #badge {
+    display: none;
+  }
+  .with-agent main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto 90px minmax(0, 1fr);
+  }
+  .with-agent #inspector {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .with-agent #brief {
+    display: none;
+  }
+  .with-agent #agent {
+    grid-row: 4;
+  }
+  .with-agent #activity {
+    padding: 0;
+  }
+  .with-agent #actions .event:not(.selected) {
+    display: none;
+  }
+  .with-agent #activity #follow {
+    display: none;
+  }
+  .with-agent main:has(#activity[hidden]) {
+    grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr) 43px;
+  }
+  .with-agent main:has(#activity[hidden]) #agent > :not(.handle) {
+    display: none;
+  }
+  #inspector .handle {
+    height: 36px;
+  }
+  #tasks button {
+    font-size: 11px;
+  }
+  #badge {
+    bottom: 9px;
+    right: 11px;
+    font-size: 10px;
+    padding: 5px 8px;
+  }
+  #axes {
+    width: 50px;
+    height: 50px;
+    bottom: 7px;
+    left: 8px;
+  }
+  .event {
+    height: 52px;
+  }
+}
+@media (max-width: 370px) {
+  #loop,
+  #restart {
+    display: none;
+  }
+  #brand svg {
+    width: 25px;
+  }
+  #brand b {
+    font-size: 19px;
+  }
+  #scene-title {
+    margin-left: 7px;
+    max-width: 24vw;
+  }
+  #tasks:not(:empty) {
+    gap: 10px;
+  }
+}
+
+/* Presentation keeps the two live feeds. Focus leaves the workcell alone. */
+.presenting header {
+  height: 48px;
+}
+.presenting #brand span,
+.presenting #tasks,
+.presenting #about,
+.presenting .extra a,
+.presenting #mode,
+.presenting #brief,
+.presenting #order,
+.presenting #tabs,
+.presenting #hint,
+.presenting #axes,
+.presenting .event.future {
+  display: none !important;
+}
+.presenting #scene-title {
+  display: block !important;
+  margin-right: auto;
+  font-size: 14px;
+}
+.presenting #fullscreen {
+  display: inline-flex;
+}
+.presenting #brand svg {
+  width: 26px;
+}
+.presenting #brand b {
+  font-size: 19px;
+}
+.presenting #present {
+  background: #212934;
+  color: white;
+}
+.presenting #inspector .window-title {
+  display: flex;
+}
+.presenting #inspector .handle {
+  border-bottom: 1px solid var(--line);
+}
+.presenting #inspector:not(.folded) {
+  height: fit-content;
+  max-height: calc(100% - 2 * var(--gap));
+}
+@media (max-width: 960px) and (min-height: 501px), (max-width: 759px), (orientation: portrait) {
+  .presenting #inspector:not(.folded) {
+    height: auto;
+    max-height: none;
+  }
+}
+.presenting #player {
+  min-height: 58px;
+}
+.presenting .toolbar {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.presenting #safe:focus-within .toolbar,
+.presenting .toolbar:hover {
+  opacity: 1;
+}
+@media (pointer: coarse) {
+  .presenting .toolbar {
+    opacity: 1;
+  }
+}
+@media (max-width: 620px) {
+  .presenting.with-agent main {
+    grid-template-rows: minmax(0, 1fr) auto 52px minmax(0, 1fr);
+  }
+  .presenting #scene-title {
+    font-size: 12px;
+  }
+}
+.focus header,
+.focus .window {
+  display: none !important;
+}
+.focus main {
+  display: flex;
+}
+.focus #stage {
+  display: flex;
+  flex: 1;
+}
+.focus #view {
+  flex: 1;
+}
+.focus #safe {
+  inset: 0 !important;
+}
+.focus .toolbar {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
